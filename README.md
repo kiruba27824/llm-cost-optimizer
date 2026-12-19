@@ -181,12 +181,17 @@ AI is used to extract workload information from natural-language descriptions. E
 
 ## Screenshots
 
-Project screenshots will be added here:
+### 1. Main Dashboard
 
-1. Main dashboard.
-2. AI workload analysis.
-3. Model comparison.
-4. Downgrade recommendations.
+![Main Dashboard](screenshots/dashboard.png)
+
+### 2. AI Workload Analysis
+
+![AI Workload Analysis](screenshots/ai-workload-analysis.png)
+
+### 3. Model Cost Comparison
+
+![Cost Comparison](screenshots/cost-comparison.png)
 
 ## Demo Video
 

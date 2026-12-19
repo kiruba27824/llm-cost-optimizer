@@ -1,28 +1,28 @@
-# Build Log — LLM Cost Optimizer
+# Build Log - LLM Cost Optimizer
 
-> Work was carried out between December 14 and December 19, 2026. Exact hours were not tracked, so hours are marked honestly rather than estimated.
+> Project development took place between December 14 and December 19, 2026. Exact working hours were not tracked, so they are not estimated or invented.
 
-## Day 1 — December 14, 2026: Project Setup
+## Day 1 - December 14, 2026: Project Setup
 
 **Hours spent:** Not tracked.
 
 **What shipped:**
-- Set up the React frontend with Vite.
+- Set up the React frontend using Vite.
 - Set up the Express backend.
-- Configured the frontend-to-backend API connection.
-- Verified that the backend health endpoint responds.
+- Configured frontend-to-backend communication.
+- Verified the backend health endpoint.
 
 **What I learned:**
 - How to organize a frontend and backend in one project.
 - How the Vite development server communicates with an Express API.
 
 **What got stuck:**
-- A duplicate Vite development process caused a port/lock conflict.
+- A duplicate Vite development process caused a development-server lock conflict.
 
-**Tomorrow's plan:**
-- Implement the workload cost calculation and model comparison logic.
+**Next day's plan:**
+- Implement workload cost calculations and model comparisons.
 
-## Day 2 — December 15, 2026: Cost Engine
+## Day 2 - December 15, 2026: Cost Engine
 
 **Hours spent:** Not tracked.
 
@@ -30,92 +30,115 @@
 - Implemented input-token and output-token cost calculations.
 - Added model comparison and downgrade recommendation functions.
 - Added workload text parsing and input validation.
+- Created initial cost-engine tests.
 
 **What I learned:**
-- How to calculate estimated API costs from token volume and per-million-token prices.
+- How to calculate estimated API costs using token volume and per-million-token prices.
 - How to separate deterministic cost calculations from AI-generated data.
 
 **What got stuck:**
 - Correctly wiring calculation function arguments and avoiding duplicate declarations in the React component.
 
-**Tomorrow's plan:**
+**Next day's plan:**
 - Build the dashboard and connect it to the cost engine.
 
-## Day 3 — December 16, 2026: Dashboard and Workload Input
+## Day 3 - December 16, 2026: Dashboard and Workload Input
 
 **Hours spent:** Not tracked.
 
 **What shipped:**
 - Built the React cost-optimizer dashboard.
 - Added manual multi-workload input.
-- Displayed estimated current cost, optimized cost and model comparisons.
-- Added downgrade recommendation and potential-savings displays.
+- Displayed estimated current costs, optimized costs and model comparisons.
+- Added downgrade recommendations and potential-savings displays.
 
 **What I learned:**
-- How React state updates can drive calculated dashboard results.
-- How to connect parsed workload data to cost calculations.
+- How React state updates drive calculated dashboard results.
+- How parsed workload data connects to cost calculations.
 
 **What got stuck:**
 - Debugging JSX placement, missing handlers and development-server conflicts.
 
-**Tomorrow's plan:**
-- Add natural-language workload extraction using a local LLM.
+**Next day's plan:**
+- Add natural-language workload extraction using an LLM.
 
-## Day 4 — December 17, 2026: Local LLM Integration
+## Day 4 - December 17, 2026: Local LLM Integration
 
 **Hours spent:** Not tracked.
 
 **What shipped:**
-- Installed Ollama and downloaded the `llama3.2:3b` model.
+- Installed Ollama and downloaded the llama3.2:3b model.
 - Connected the Express backend to Ollama.
 - Added a workload-analysis endpoint.
-- Added Zod validation for the structured LLM response.
+- Added Zod validation for structured LLM responses.
 - Added frontend AI analysis, editable extracted values and an option to apply them to the calculator.
 
 **What I learned:**
 - How to call a locally hosted LLM from a backend service.
-- Why LLM output needs schema validation before it is used by an application.
+- Why LLM output needs schema validation before application use.
 
 **What got stuck:**
-- Resolving a backend port conflict and correcting the AI result handling.
+- Resolving a backend port conflict and correcting AI result handling.
 
-**Tomorrow's plan:**
-- Prepare project documentation and review model pricing data.
+**Next day's plan:**
+- Review model pricing data and prepare project documentation.
 
-## Day 5 — December 18, 2026: Pricing Review and Documentation
+## Day 5 - December 18, 2026: Pricing Review and Documentation
 
 **Hours spent:** Not tracked.
 
 **What shipped:**
-- Reviewed the model data for six providers.
+- Reviewed model data for six providers.
 - Updated model entries during the pricing review.
-- Created `PRICING_SOURCES.md`.
-- Created `MODEL_TIERS.md`.
-- Created `PROMPTS.md`.
+- Created PRICING_SOURCES.md.
+- Created MODEL_TIERS.md.
+- Created PROMPTS.md.
+- Continued preparing project documentation.
 
 **What I learned:**
-- Why pricing categories and model availability must be checked against official provider documentation.
-- How to document the prompt, model categories and pricing assumptions.
+- Why model pricing and availability need to be checked against provider documentation.
+- How to document prompts, model categories and pricing assumptions.
 
 **What got stuck:**
-- Some model names and prices still require a final, careful verification against the exact provider pricing pages.
+- Some model names and prices still required careful verification against provider pricing pages.
 
-**Tomorrow's plan:**
-- Complete the remaining documentation and verify the application and its calculations.
+**Next day's plan:**
+- Complete deployment, test the hosted AI integration and review the remaining requirements.
 
-## Day 6 — December 19, 2026: Documentation and Final Review
+## Day 6 - December 19, 2026: Testing, Deployment and Groq Integration
 
 **Hours spent:** Not tracked.
 
 **What shipped:**
-- Created `TESTS.md` with planned cost-engine, parsing, schema-validation and API test cases.
-- Created `ARCHITECTURE.md` describing the application flow, stack and current limitations.
-- Created the root `README.md` with setup instructions and documentation links.
-- Created this six-day build log.
+- Added backend AI workload extraction using Groq's hosted API.
+- Replaced the local Ollama dependency for production workload analysis.
+- Integrated the Groq API through the OpenAI-compatible client.
+- Added structured JSON response handling and Zod validation.
+- Configured the GROQ_API_KEY as a server-side environment variable on Render.
+- Deployed the backend to Render.
+- Connected the Vercel frontend to the deployed backend.
+- Verified that the deployed backend health endpoint responds successfully.
+- Tested natural-language workload extraction on the deployed application.
+- Confirmed that the AI returned the expected workload name, request count and token values.
+- Ran frontend and backend tests and configured GitHub Actions CI.
 
 **What I learned:**
-- How to document architecture, test coverage and project limitations.
-- Why planned tests must be distinguished from tests that have actually been executed.
+- Why a locally hosted LLM cannot be accessed directly from a separately hosted production backend.
+- How to integrate a hosted LLM API securely using server-side environment variables.
+- How to deploy and connect independently hosted frontend and backend services.
+- Why production testing is important after deployment.
 
 **What got stuck:**
-- Automated tests, production deployment, screenshots, demo video and final verification of all provider model IDs and prices are not yet confirmed complete.
+- The initial production AI integration depended on Ollama running locally, which was unavailable to the hosted backend.
+- Migrating workload analysis to Groq resolved this deployment limitation.
+
+**Remaining work at the time of this log:**
+- Final review of all required documentation.
+- Genuine customer conversations and their documentation.
+- Final pricing and model-tier verification.
+- README screenshots and a demonstration video.
+- Final production and submission checklist verification.
+
+## Development Reflection
+
+The project evolved from a basic cost-calculation dashboard into a deployed application with natural-language workload extraction. The most important technical challenge was moving from a locally hosted LLM to a production-compatible hosted API. The work also reinforced the importance of schema validation, testing, deployment configuration and honest documentation of unfinished requirements.
