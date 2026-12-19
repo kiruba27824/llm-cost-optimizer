@@ -1,4 +1,11 @@
+import OpenAI from "openai";
 import { z } from "zod";
+
+const client = new OpenAI({
+  apiKey: process.env.GROQ_API_KEY,
+  baseURL: "https://api.groq.com/openai/v1",
+  timeout: 60000,
+});
 
 export const workloadSchema = z.object({
   workloads: z.array(
@@ -13,21 +20,18 @@ export const workloadSchema = z.object({
 });
 
 export async function analyzeWorkload(description) {
-  const response = await fetch("http://localhost:11434/api/chat", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: "llama3.2:3b",
-      stream: false,
-      format: "json",
-      messages: [
-        {
-          role: "system",
-          content: `Convert the user's description into structured workload data.
+  if (!process.env.GROQ_API_KEY) {
+    throw new Error("GROQ_API_KEY is not configured.");
+  }
 
-Return ONLY valid JSON in this format:
+  const response = await client.chat.completions.create({
+    model: "openai/gpt-oss-120b",
+    messages: [
+      {
+        role: "system",
+        content: `Convert the user's description into structured workload data.
+
+Return ONLY valid JSON:
 {
   "workloads": [
     {
@@ -41,44 +45,42 @@ Return ONLY valid JSON in this format:
 }
 
 Rules:
-- Extract workload names and numeric values from the user's description.
-- Never mark a value as provided unless the user explicitly stated it.
-- If requests are missing, estimate them and set inferred to true.
-- If inputTokens are missing, estimate them and set inferred to true.
-- If outputTokens are missing, estimate them and set inferred to true.
-- If even one or more values are estimated, set inferred to true for that workload.
+- Extract workload names and numeric values.
+- Never pretend estimated values were provided.
+- Estimate missing values and set inferred to true.
+- If any value is estimated, set inferred to true.
 - If all three numeric values are explicitly provided, set inferred to false.
-- Never invent exact values and pretend they were provided.
 - Use non-negative numbers.
 - Return at least one workload.`,
-        },
-        {
-          role: "user",
-          content: description,
-        },
-      ],
-    }),
-    signal: AbortSignal.timeout(60000),
+      },
+      {
+        role: "user",
+        content: description,
+      },
+    ],
+    response_format: {
+      type: "json_object",
+    },
   });
 
-  if (!response.ok) {
-    throw new Error("Ollama request failed.");
+  const content = response.choices[0]?.message?.content;
+
+  if (!content) {
+    throw new Error("AI returned an empty response.");
   }
 
-  const data = await response.json();
-  const result = JSON.parse(data.message.content);
+  const result = JSON.parse(content);
+  const parsed = workloadSchema.parse(result);
 
- const parsed = workloadSchema.parse(result);
+  const explicitNumbers =
+    description.match(/\b\d+(?:,\d{3})*(?:\.\d+)?\b/g) || [];
 
-const explicitNumbers =
-  description.match(/\b\d+(?:,\d{3})*(?:\.\d+)?\b/g) || [];
-
-return {
-  ...parsed,
-  workloads: parsed.workloads.map((workload) => ({
-    ...workload,
-    inferred:
-      workload.inferred || explicitNumbers.length < 3,
-  })),
-}; 
+  return {
+    ...parsed,
+    workloads: parsed.workloads.map((workload) => ({
+      ...workload,
+      inferred:
+        workload.inferred || explicitNumbers.length < 3,
+    })),
+  };
 }
