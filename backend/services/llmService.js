@@ -1,12 +1,17 @@
 import OpenAI from "openai";
 import { z } from "zod";
 
-const client = new OpenAI({
-  apiKey: process.env.GROQ_API_KEY,
-  baseURL: "https://api.groq.com/openai/v1",
-  timeout: 60000,
-});
+const getClient = () => {
+  if (!process.env.GROQ_API_KEY) {
+    throw new Error("GROQ_API_KEY environment variable is missing.");
+  }
 
+  return new OpenAI({
+    apiKey: process.env.GROQ_API_KEY,
+    baseURL: "https://api.groq.com/openai/v1",
+    timeout: 60000,
+  });
+};
 export const workloadSchema = z.object({
   workloads: z.array(
     z.object({
@@ -24,7 +29,7 @@ export async function analyzeWorkload(description) {
     throw new Error("GROQ_API_KEY is not configured.");
   }
 
-  const response = await client.chat.completions.create({
+  const response = await getClient().chat.completions.create({
     model: "openai/gpt-oss-120b",
     messages: [
       {
