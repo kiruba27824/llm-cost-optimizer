@@ -96,8 +96,6 @@ const bestDowngradeSavings = recommendations.length
   ? Math.max(...recommendations.map((model) => model.monthlySavings))
   :0;
 
-const cheapestModel = modelComparisons[0];
-
 
 const handleAIAnalyze = async () => {
   setAiLoading(true);
@@ -468,8 +466,14 @@ const handleApplyAIWorkloads = () => {
             </div>
 
             <div className="rounded-xl border border-emerald-800 bg-emerald-950/50 p-5">
-              <p className="text-sm text-emerald-300">Estimated monthly savings</p> 
-            </div>
+  <p className="text-sm text-emerald-300">Estimated monthly savings</p>
+  <p className="mt-2 text-3xl font-bold text-emerald-400">
+    {money(savings)}
+  </p>
+  <p className="mt-1 text-sm text-emerald-300">
+    {savingsPercentage.toFixed(1)}% estimated savings
+  </p>
+</div>
             <div className="mt-4 rounded-xl border border-cyan-500/30 bg-slate-800 p-5">
   <p className="text-sm text-cyan-300">
     Potential savings from model downgrade
