@@ -195,7 +195,9 @@ AI is used to extract workload information from natural-language descriptions. E
 
 ## Demo Video
 
-Project demonstration video will be added here after recording.
+Watch the project demonstration:
+
+[LLM Cost Optimizer Demo Video](demo/llm-cost-optimizer-demo.mp4)
 
 ## Documentation
 
