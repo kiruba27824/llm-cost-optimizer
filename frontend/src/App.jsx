@@ -8,6 +8,8 @@ import {
 } from "./utils/costEngine";
 import { models as availableModels } from "./data/models";
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
+
 const money = (value) => {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -27,7 +29,7 @@ function App() {
 );
   const [backendStatus, setBackendStatus] = useState("Checking...");
   useEffect(() => {
-  fetch("/api/health")
+  fetch(`${API_BASE_URL}/api/health`)
     .then((response) => response.json())
     .then((data) => setBackendStatus(data.status))
     .catch(() => setBackendStatus("Disconnected"));
@@ -103,7 +105,7 @@ const handleAIAnalyze = async () => {
   setAiResult(null);
 
   try {
-    const response = await fetch("/api/analyze-workload", {
+     const response = await fetch(`${API_BASE_URL}/api/analyze-workload`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
